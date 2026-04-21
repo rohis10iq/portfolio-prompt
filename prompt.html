@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prompt for students and attendees: build a modern developer portfolio using HTML, CSS, and JavaScript." />
+  <title>Portfolio Assignment Prompt</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #111827;
+      --panel-2: #0f172a;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #34d399;
+      --border: #1f2937;
+      --space-1: 0.5rem;
+      --space-2: 0.75rem;
+      --space-3: 1rem;
+      --space-4: 1.5rem;
+      --space-5: 2rem;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(52, 211, 153, 0.18), transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, rgba(52, 211, 153, 0.1), transparent 55%),
+        var(--bg);
+      display: grid;
+      place-items: center;
+      padding: var(--space-5) var(--space-3);
+    }
+
+    .card {
+      width: min(980px, 100%);
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: var(--space-4) var(--space-4) var(--space-3);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: #052e20;
+      background: var(--accent);
+    }
+
+    .status {
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 1.2rem;
+    }
+
+    .card-body {
+      padding: var(--space-4);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 68vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: var(--space-4);
+      resize: vertical;
+      background: #070d18;
+      color: var(--text);
+      font: 500 0.95rem/1.55 "Consolas", "Courier New", monospace;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+    }
+
+    .note {
+      margin-top: var(--space-3);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .card-header,
+      .card-body {
+        padding: var(--space-3);
+      }
+
+      textarea {
+        min-height: 62vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header class="card-header">
+      <div>
+        <h1 class="title">Frontend Portfolio Prompt</h1>
+        <p class="subtitle">Ready to share with students and attendees</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button">Copy Prompt</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </header>
+
+    <section class="card-body">
+      <textarea id="promptText" readonly>You are an expert frontend developer. Build me a complete, modern developer portfolio website in a single index.html file using vanilla HTML, CSS, and JavaScript only (no frameworks, no npm).
+
+ABOUT ME:
+
+Name: Rohail Iqbal
+Role: Full Stack Developer
+Location: Peshawar, Pakistan
+Bio: a work in progress
+Skills: MERN, Next, Python
+Featured Projects (list 2-3):
+[Project 1 Name] - [one-line description] - [GitHub/live link or "link TBD"]
+[Project 2 Name] - [one-line description] - [GitHub/live link or "link TBD"]
+(Add dummy projects, generate yourself just to showcase)
+Contact: 03123456789
+
+DESIGN REQUIREMENTS:
+
+Dark theme with a single accent color (suggest: emerald green or electric indigo)
+Sticky navigation with smooth scroll to sections
+Hero section with animated typing effect for my role title
+Skills section with visual skill bars or tags
+Projects section as cards with hover effects
+Contact section with a mailto link button
+Responsive layout that works on mobile
+Subtle entrance animations using Intersection Observer (no libraries)
+Clean, minimal aesthetic - inspired by Linear.app and Vercel's design language
+Use CSS custom properties (variables) for all colors and spacing
+
+OUTPUT: Complete, working index.html. Every section should be fully filled with my real info above. Make it production-ready - not a template with placeholder text.</textarea>
+      <p class="note">Tip: Use the copy button, then paste this prompt directly into your AI coding tool during workshops.</p>
+    </section>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById("copyBtn");
+    const promptText = document.getElementById("promptText");
+    const status = document.getElementById("status");
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(promptText.value);
+        status.textContent = "Prompt copied to clipboard.";
+      } catch {
+        promptText.focus();
+        promptText.select();
+        status.textContent = "Clipboard access blocked. Press Ctrl+C to copy.";
+      }
+    });
+  </script>
+</body>
+</html>
